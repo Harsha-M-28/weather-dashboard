@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <h1>🌦️ Weather Dashboard</h1>
+
+    <!-- Search Bar -->
+    <form id="searchForm" class="search-form">
+      <input 
+        type="text" 
+        id="cityInput" 
+        placeholder="Enter city name (e.g., Chennai)" 
+        autocomplete="off"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- Loading spinner (hidden by default) -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div>
+
+    <!-- Error message (hidden by default) -->
+    <div id="errorBox" class="error-box hidden">
+      <p id="errorText"></p>
+    </div>
+
+    <!-- Weather result card (hidden until data arrives) -->
+    <div id="weatherCard" class="weather-card hidden">
+      <div class="weather-main">
+        <img id="weatherIcon" class="weather-icon" src="" alt="weather icon">
+        <div>
+          <h2 id="cityName"></h2>
+          <p id="conditionText" class="condition-text"></p>
+        </div>
+      </div>
+
+      <div class="temperature">
+        <span id="tempValue"></span><span class="unit">°C</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">💧 Humidity</span>
+          <span id="humidityValue" class="detail-value"></span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">💨 Wind Speed</span>
+          <span id="windValue" class="detail-value"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
